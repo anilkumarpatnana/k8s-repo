@@ -10,5 +10,5 @@ metadata:
        component: nginx-pod
 spec:
  containers:
-  - name: nginx-pod
-    image: nginx
+   - name: nginx-pod
+     image: nginx
