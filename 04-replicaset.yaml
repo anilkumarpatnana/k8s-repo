@@ -22,6 +22,6 @@ spec:
    spec:
      containers:
       - name: nginx-container
-        image: anilkumarpatnana/frontend
+        image: anilkumarpatnana/roboshop-frontend
         ports:
          - containerPort: 80
