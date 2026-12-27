@@ -33,6 +33,6 @@ spec:
           limits:
             cpu: "100m"
             memory: "125Mi"
-          ports:
+         ports:
            - containerPort: 80
     
