@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Pod
+metadata:
+   name: nginx-pod
+   namespace: default
+   labels:
+     project: roboshop
+     environment: dev
+   annotations:
+     containerd: docker
+spec:
+   containers:
+    - name: nginx-pod
+      image: nginx:1.25
+      resources:
+        requests:
+         cpu: "100m"
+         memory: "125Mi"
+        limits:
+         cpu: "100m"
+         memory: "125Mi"        
+      ports:
+       - containerPort: 80
