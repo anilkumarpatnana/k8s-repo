@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+   name: nginx-replicaset
+   namespace: default
+   labels:
+     project: roboshop
+     environment: dev
+     tier: frontend
+   annotations:
+     version: v1
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      project: roboshop
+      environment: dev
+      tier: frontend
+  template:
+    metadata:
+     labels:
+       project: roboshop
+       environment: dev
+       tier: frontend
+    spec:
+      containers:
+       - name: nginx-container 
+         image: nginx:1.25
+         resources:
+          requests:
+            cpu: "100m"
+            memory: "125Mi"
+          limits:
+            cpu: "100m"
+            memory: "125Mi"
+          ports:
+           - containerPort: 80
+    
