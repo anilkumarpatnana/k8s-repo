@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deployment-resource
+  namespace: default
+  labels:
+    project: roboshop
+    environment: dev
+    tier: frontend
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      project: roboshop
+      environment: dev
+      tier: frontend
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        environment: dev
+        tier: frontend
+    spec:
+     containers:
+     - name: nginx-container
+       image: nginx:1.26
+       resources:
+          requests:
+            cpu: "100m"
+            memory: "125Mi"
+          limits:
+            cpu: "100m"
+            memory: "125Mi"
+       ports:
+        - containerPort: 80
+      
