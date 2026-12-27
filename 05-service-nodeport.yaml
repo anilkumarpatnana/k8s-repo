@@ -12,6 +12,7 @@ spec:
  selector:
     project: roboshop
     environment: dev
+    tier: frontend
  ports:
   - protocol: TCP
     port: 80
