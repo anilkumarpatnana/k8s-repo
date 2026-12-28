@@ -15,14 +15,14 @@ spec:
       envFrom:
        - configMapRef:
           name: configmap
-       - secretsRef:
+       - secretRef:
           name: secrets
       resources:
         requests:
-         cpu: "100m"
-         memory: "125Mi"
+          cpu: "100m"
+          memory: "125Mi"
         limits:
-         cpu: "100m"
-         memory: "125Mi"        
+          cpu: "100m"
+          memory: "125Mi"        
       ports:
        - containerPort: 80
