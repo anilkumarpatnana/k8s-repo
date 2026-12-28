@@ -12,6 +12,9 @@ spec:
    containers:
     - name: nginx-pod
       image: nginx:1.25
+      envFrom:
+       - configMapRef:
+          name: configmap
       resources:
         requests:
          cpu: "100m"
