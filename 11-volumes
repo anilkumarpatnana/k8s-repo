@@ -6,8 +6,8 @@ metadata:
    labels:
       project: sample
       environment: dev
-spec:
-containers:
+spec: 
+  containers:
     - name: nginx
       image: nginx:1.25
       # volumeMounts:
@@ -32,7 +32,7 @@ containers:
         limits:
            cpu: "100m"
            memory: "150Mi"
-volumes:
- - name: nginx-logs
-   emptyDir: "200Mi"
+  volumes:
+   - name: nginx-logs
+     emptyDir: "200Mi"
     
