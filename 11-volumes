@@ -34,5 +34,5 @@ spec:
            memory: "150Mi"
   volumes:
    - name: nginx-logs
-     emptyDir: "200Mi"
-    
+     emptyDir:
+       sizeLimit: "200Mi"
