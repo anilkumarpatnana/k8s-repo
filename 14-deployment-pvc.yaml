@@ -31,7 +31,7 @@ spec:
         volumeMounts:
         - mountPath: /var/log/nginx/
           name: nginx-volume
-    volumes:
-    - name: nginx-volume
-      persistentVolumeClaim:
-        claimName: ebs-static-provisioning-pvc
+      volumes:
+      - name: nginx-volume
+        persistentVolumeClaim:
+          claimName: ebs-static-provisioning-pvc
