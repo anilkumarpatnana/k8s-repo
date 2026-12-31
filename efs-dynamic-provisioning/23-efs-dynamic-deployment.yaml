@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+    name: efs-dynamic-deployment
+    labels:
+      project: sample
+      environment: dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      project: sample
+      environment: dev
+  template:
+    metadata:
+       labels:
+          project: sample
+          environment: dev
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.26
+          volumeMounts:
+          - name: nginx-volume
+            mountPath: /var/log/nginx/
+          resources:
+             requests:
+               cpu: "100m"
+               memory: "120Mi"
+             limits:
+               cpu: "100m"
+               memory: "100Mi"
+      volumes:
+         - name: nginx-volume
+           persistentVolume:
+              claimName: efs-dynamic-pvc-claim    

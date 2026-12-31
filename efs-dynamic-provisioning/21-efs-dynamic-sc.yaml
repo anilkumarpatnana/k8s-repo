@@ -1,0 +1,10 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: efs-dynamic-storageclass
+provisioner: efs.csi.aws.com
+parameters:
+  provisioningMode: efs-ap
+  fileSystemId: fs-077f0539513a5bb6f
+  directoryPerms: "700"
+  basePath: "/dynamic_provisioning" # optional
