@@ -32,5 +32,5 @@ spec:
                memory: "100Mi"
       volumes:
          - name: nginx-volume
-           persistentVolume:
+           persistentVolumeClaim:
               claimName: efs-dynamic-pvc-claim    
