@@ -1,4 +1,4 @@
-apiVersion: v1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
    name: efs-static-provisioning
@@ -8,28 +8,29 @@ metadata:
 spec:
   replicas: 1
   selector:
-     project: sample 
-     environment: dev
+     matchLabels:
+        project: sample 
+        environment: dev
   template:
     metadata:
        labels:
           project: sample
           environment: dev
     spec:
-     containers:
-     - name: nginx
-       image: nginx:1.25
-       volumeMounts:
-       - name: nginx-volume
-         mountPath: /var/log/nginx/
-       resources:
-          requests:
-             cpu: "100m"
-             memory: "100Mi"
-          limits:
-             cpu: "100m"
-             memory: "125Mi"
-  volumes:
-    - name: nginx-volume
-      persistentVolumeClaim:
-        claimName: efs-static-pvc
+      containers:
+      - name: nginx
+        image: nginx:1.25
+        volumeMounts:
+        - name: nginx-volume
+          mountPath: /var/log/nginx/
+        resources:
+            requests:
+              cpu: "100m"
+              memory: "100Mi"
+            limits:
+              cpu: "100m"
+              memory: "125Mi"
+      volumes:
+      - name: nginx-volume
+        persistentVolumeClaim:
+          claimName: efs-static-pvc
