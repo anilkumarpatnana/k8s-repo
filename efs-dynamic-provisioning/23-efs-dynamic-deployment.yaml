@@ -29,7 +29,7 @@ spec:
                memory: "120Mi"
              limits:
                cpu: "100m"
-               memory: "100Mi"
+               memory: "125Mi"
       volumes:
          - name: nginx-volume
            persistentVolumeClaim:
