@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    environment: dev
+    project: sample
+  name: ebs-dynamic-provisioning
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      environment: dev
+      project: sample
+  template:
+    metadata:
+      labels:
+        environment: dev
+        project: sample
+    spec:
+      containers:
+      - image: nginx:1.26
+        name: nginx
+        resources:
+          limits:
+            cpu: 100m
+            memory: 150Mi
+          requests:
+            cpu: 100m
+            memory: 125Mi
+        volumeMounts:
+        - mountPath: /var/log/nginx/
+          name: nginx-volume
+      volumes:
+      - name: nginx-volume
+        persistentVolumeClaim:
+          claimName: ebs-dynamic-pvc-claim-from-storageclass
