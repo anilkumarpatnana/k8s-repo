@@ -40,11 +40,11 @@ spec:
                failureThreshold: 10
             resources:
                requests:
-                  cpu: "30m"
-                  memory: "125Mi"
+                  cpu: "10m"
+                  memory: "50Mi"
                limits:
-                  cpu: "30m"
-                  memory: "150Mi"
+                  cpu: "10m"
+                  memory: "50Mi"
             ports:
              - name: nginx-port
                containerPort: 80
