@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+   name: nginx-deployment
+   labels:
+      project: roboshop
+      environment: dev
+spec:
+  replicas: 2
+  selector:
+     matchLabels:
+         project: roboshop
+         environment: dev
+  template:
+     metadata:
+        labels:
+           project: roboshop
+           environment: dev
+     spec:
+       containers:
+          - name: nginx
+            image: nginx:1.26
+            startupProbe:
+              httpGet:
+                Path: /health
+                port: nginx-port
+              periodSeconds: 2
+              failureThreshold: 30
+            readinessProbe:
+              httpGet:
+                Path: /health
+                port: nginx-port
+              periodSeconds: 2
+              failureThreshold: 10
+            livenessProbe:
+               httpGet:
+                 Path: /health
+                 port: nginx-port
+               periodSeconds: 2
+               failureThreshold: 10
+            resources:
+               requests:
+                  cpu: "100m"
+                  memory: "125Mi"
+               limits:
+                  cpu: "100m"
+                  memory: "150Mi"
+            ports:
+             - name: nginx-port
+               containerPort: 80
+---
+apiVersion: v1
+kind: Service 
+metadata:
+    name: nginx
+spec:
+  type: ClusterIP
+  selector:
+     project: roboshop
+     environment: dev      
