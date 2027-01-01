@@ -58,3 +58,6 @@ spec:
   selector:
      project: roboshop
      environment: dev      
+  ports:
+    - port: 80
+      targetPort: 80
