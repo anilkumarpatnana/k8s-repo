@@ -22,19 +22,19 @@ spec:
             image: nginx:1.26
             startupProbe:
               httpGet:
-                path: /health
+                path: /
                 port: nginx-port
               periodSeconds: 2
               failureThreshold: 30
             readinessProbe:
               httpGet:
-                path: /health
+                path: /
                 port: nginx-port
               periodSeconds: 2
               failureThreshold: 10
             livenessProbe:
                httpGet:
-                 path: /health
+                 path: /
                  port: nginx-port
                periodSeconds: 2
                failureThreshold: 10
