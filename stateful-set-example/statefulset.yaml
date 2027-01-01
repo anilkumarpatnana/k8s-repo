@@ -47,7 +47,7 @@ spec:
                 memory: "125Mi"
              limits:
                 cpu: "125m"
-                memory: "150Mi"
+                memory: "300Mi"
            startupProbe:
               tcpSocket:
                 port: mongodb-port
