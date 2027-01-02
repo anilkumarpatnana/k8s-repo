@@ -8,13 +8,11 @@ metadata:
 spec:
   nodeSelector:
      project: roboshop
-
   tolerations:
     - key: "tier"
       operator: "Equal"
       value: "frontend"
       effect: "NoExecute"
-      
   containers:
     - name: nginx
       image: nginx:1.25
