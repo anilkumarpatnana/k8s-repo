@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+   name: nginx
+   labels:
+      project: roboshop
+      enironment: dev
+spec:
+  nodeSelector:
+    project: roboshop
+  replicas: 2
+  selector:
+     matchLabels:
+         project: roboshop
+         environment: dev
+  template:
+     metadata:
+        labels:
+           project: roboshop
+           environment: dev
+     spec:
+       containers:
+          - name: nginx
+            image: nginx:1.26
+            resources:
+               requests:
+                  cpu: "100m"
+                  memory: "100Mi"
+               limits:
+                  cpu: "100m"
+                  memory: "120Mi"
+            
