@@ -6,6 +6,8 @@ metadata:
       project: roboshop
       environment: dev
 spec:
+  nodeSelector:
+    project: roboshop
   tolerations:
     - key: "tier"
       operator: "Equal"
