@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+   name: nginxxxxx-tolerated-nodeselector
+   labels:
+      project: roboshop
+      environment: dev
+spec:
+  nodeSelector:
+     project: roboshop
+
+  tolerations:
+    - key: "tier"
+      operator: "Equal"
+      value: "frontend"
+      effect: "NoExecute"
+      
+  containers:
+    - name: nginx
+      image: nginx:1.25
